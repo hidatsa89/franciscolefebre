@@ -81,7 +81,12 @@ submissions redirect to the thank-you page. Submissions appear in
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which uses
 `jsmrcaga/action-netlify-deploy@v2.0.0` to deploy the repo root straight to
 Netlify (production). Because the site has no build step, the workflow sets
-`build_directory: "."` and no-ops the install/build commands.
+`build_directory: "."` and no-ops the app install/build commands.
+
+> Note: the `v2.0.0` tag of the action invokes the `netlify` CLI directly but
+> does **not** install it (that step exists only on `master`). The workflow
+> therefore installs `netlify-cli@17.36.1` in a preceding step; without it the
+> deploy fails with `netlify: not found`.
 
 ### 1. Create the Netlify site
 

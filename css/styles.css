@@ -597,17 +597,6 @@ section[id] { scroll-margin-top: 90px; }
 .footer ul li { margin-bottom: 0.55rem; }
 .footer ul a { color: var(--muted); font-size: 0.9rem; transition: color 0.3s var(--ease); }
 .footer ul a:hover { color: var(--accent); }
-.social { display: flex; gap: 0.8rem; margin-top: 1rem; }
-.social a {
-  display: grid; place-items: center;
-  width: 38px; height: 38px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--muted);
-  transition: all 0.3s var(--ease);
-}
-.social a:hover { color: var(--accent); border-color: var(--accent); }
-.social svg { width: 18px; height: 18px; }
 .footer__base {
   border-top: 1px solid var(--line);
   padding-top: 1.5rem;
