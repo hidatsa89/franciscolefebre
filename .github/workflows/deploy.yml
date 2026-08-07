@@ -16,6 +16,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # NOTE: jsmrcaga/action-netlify-deploy@v2.0.0 calls the `netlify` CLI
+      # directly but, unlike the master branch, does NOT install it. We install
+      # netlify-cli here so it is on PATH when the action's entrypoint runs.
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli@17.36.1
+
       - name: Deploy to Netlify
         uses: jsmrcaga/action-netlify-deploy@v2.0.0
         with:
