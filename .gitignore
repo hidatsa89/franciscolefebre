@@ -1,0 +1,14 @@
+# macOS / editor cruft
+.DS_Store
+*.swp
+*.swo
+*~
+._*
+
+# Logs
+*.log
+
+# Local dependency / build artefacts (none expected — static site)
+node_modules/
+.netlify/
+dist/

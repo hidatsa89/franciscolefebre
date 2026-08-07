@@ -1,0 +1,38 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build & deploy to Netlify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Netlify
+        uses: jsmrcaga/action-netlify-deploy@v2.0.0
+        with:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_DEPLOY_TO_PROD: "true"
+          NETLIFY_DEPLOY_MESSAGE: "Deploy ${{ github.sha }}"
+          # This is a static site with no build step, so point the
+          # publish directory at the repo root and no-op the install
+          # and build commands (the action otherwise defaults to
+          # `npm i` and `npm run build`, which would fail here).
+          build_directory: "."
+          install_command: "true"
+          build_command: "true"
+
+      - name: Echo deploy URL
+        run: |
+          echo "Live URL: ${{ env.NETLIFY_LIVE_URL }}"
+          echo "Preview URL: ${{ env.NETLIFY_PREVIEW_URL }}"
+          echo "Logs URL: ${{ env.NETLIFY_LOGS_URL }}"
