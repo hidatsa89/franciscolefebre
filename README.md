@@ -26,15 +26,15 @@ placeholder anchors for now; the site expands back out from here.
 
 ## The page
 
-1. **Hero** — full-viewport background (`images/frank-working.jpg`) with a
-   subtle bottom-up dark gradient. Bottom-left: "Francisco LeFebre" in
-   Cormorant Garamond, with a small letter-spaced tagline beneath. A
-   subtle chevron scroll indicator at the bottom.
+1. **Hero** — full-viewport background (`images/frank.jpg`, the artist's
+   portrait) with a subtle bottom-up dark gradient. The crop is anchored
+   upward so the portrait stays the focus on wide screens. Bottom-left:
+   "Francisco LeFebre" in Cormorant Garamond, with a small letter-spaced
+   tagline beneath. A subtle chevron scroll indicator at the bottom.
 2. **Intro** — one short paragraph (the opening of the bio) and three
    understated small-caps links: Work / About / Contact (`href="#"`).
    Fades in on scroll.
-3. **Footer** — the name, "Albuquerque, New Mexico", a subtle Instagram
-   icon (placeholder), and the copyright line.
+3. **Footer** — the name, "Albuquerque, New Mexico", and the copyright line.
 
 That's it. No shop, no forms, no testimonials, no nav bar, no grids.
 

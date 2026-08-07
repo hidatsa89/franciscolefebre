@@ -49,7 +49,9 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  /* frank.jpg is a portrait; on wide screens, anchor the crop upward so
+     the artist's face stays in frame rather than being cropped out. */
+  object-position: center 30%;
   z-index: 0;
 }
 .hero__overlay {
@@ -191,19 +193,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--faint);
   margin: 0 0 1.5rem;
 }
-.footer__ig {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--faint);
-  margin-bottom: 1.6rem;
-  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
-}
-.footer__ig:hover { color: var(--accent); border-color: var(--accent); }
-.footer__ig svg { width: 15px; height: 15px; }
 .footer__copy {
   font-size: 0.72rem;
   letter-spacing: 0.04em;
