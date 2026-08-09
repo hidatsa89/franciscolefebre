@@ -15,9 +15,9 @@ placeholder anchors for now; the site expands back out from here.
 
 ```
 .
-├── index.html      # The whole page: hero, one paragraph, three links, footer
+├── index.html      # The whole page: hero, intro, contact form, footer
 ├── style.css       # All styling (custom, no framework)
-├── main.js         # Tiny vanilla JS (scroll fade-in + year)
+├── main.js         # Tiny vanilla JS (scroll fade-in, year, contact submit)
 ├── images/          # frank.jpg, frank-working.jpg, caballero.jpg, pond.jpg
 ├── netlify.toml    # Publish dir (root, no build)
 ├── .github/workflows/deploy.yml   # Netlify deploy on push to main
@@ -32,11 +32,13 @@ placeholder anchors for now; the site expands back out from here.
    "Francisco LeFebre" in Cormorant Garamond, with a small letter-spaced
    tagline beneath. A subtle chevron scroll indicator at the bottom.
 2. **Intro** — one short paragraph (the opening of the bio) and three
-   understated small-caps links: Work / About / Contact (`href="#"`).
-   Fades in on scroll.
-3. **Footer** — the name, "Albuquerque, New Mexico", and the copyright line.
+   understated small-caps links: Work / About (`href="#"` placeholders)
+   and Contact (jumps to the section below). Fades in on scroll.
+3. **Contact** — a short form for commissions and inquiries about
+   existing works. Submitted to Netlify Forms (see Deployment). Fades in.
+4. **Footer** — the name, "Albuquerque, New Mexico", and the copyright line.
 
-That's it. No shop, no forms, no testimonials, no nav bar, no grids.
+That's it. No shop, no testimonials, no nav bar, no grids.
 
 ## Design tokens
 
@@ -79,3 +81,19 @@ Pushing to `main` triggers `.github/workflows/deploy.yml`, which uses
 | `NETLIFY_SITE_ID`      | The site's Netlify Site ID (UUID)      |
 
 Both are already configured as encrypted secrets in the GitHub repo.
+
+### Forms
+
+The Contact section is a [Netlify Form][nf]. Because the form markup
+carries `data-netlify="true"` (plus a `bot-field` honeypot), Netlify
+detects it at deploy time and wires up a submission endpoint at `/`.
+Submissions appear in the site's **Forms** tab on Netlify and can be
+forwarded by email from there. The form POSTs via `fetch` (see
+`main.js`) so the page doesn't reload; if JS is unavailable it falls
+back to a normal POST.
+
+> Netlify Forms only work on Netlify — locally the form renders but a
+> submit returns an error (no backend). Preview submissions by deploying
+> a draft, or run `netlify dev`.
+
+[nf]: https://docs.netlify.com/forms/setup/

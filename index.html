@@ -23,8 +23,8 @@
     document.documentElement.classList.add('js');
     window.setTimeout(function () {
       if (!window.__mainLoaded) {
-        var r = document.querySelector('.reveal');
-        if (r) r.classList.add('is-visible');
+        var rs = document.querySelectorAll('.reveal');
+        rs.forEach(function (r) { r.classList.add('is-visible'); });
       }
     }, 2500);
   </script>
@@ -56,8 +56,53 @@
       <nav class="links" aria-label="Sections">
         <a href="#">Work</a>
         <a href="#">About</a>
-        <a href="#">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact reveal">
+      <h2 class="contact__heading">Contact</h2>
+      <p class="contact__lede">
+        For commissions, or to inquire about a work you've seen, write below.
+      </p>
+
+      <form name="contact" method="POST" data-netlify="true"
+            netlify-honeypot="bot-field" class="contact__form" action="/">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hp" aria-hidden="true">
+          <label>Leave this field empty
+            <input name="bot-field" tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="regarding">Regarding</label>
+          <select id="regarding" name="regarding">
+            <option value="commission">A new commission</option>
+            <option value="inquiry">An existing work</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="contact__submit">Send</button>
+        <p class="contact__status" role="status" aria-live="polite" hidden></p>
+      </form>
     </section>
   </main>
 
